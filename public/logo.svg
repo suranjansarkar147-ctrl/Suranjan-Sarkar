@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none" role="img" aria-label="NEXORA — The Future of Shopping">
+  <g>
+    <rect x="2" y="6" width="36" height="36" rx="4" stroke="#C6A769" stroke-width="1.5"/>
+    <path d="M11 33V15L29 33V15" stroke="#0B0B0C" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M29 15L23.5 20.5" stroke="#C6A769" stroke-width="2" stroke-linecap="square"/>
+  </g>
+  <text x="50" y="31" font-family="'Cormorant Garamond', Georgia, serif" font-size="28" font-weight="700" letter-spacing="4" fill="#0B0B0C">NEXORA</text>
+</svg>

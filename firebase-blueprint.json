@@ -1,0 +1,260 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered customer profile (strictly isolated PII)",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "bn", "hi"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Marketplace product category with optional sub-categories",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "nameBn": { "type": "string", "maxLength": 120 },
+        "nameHi": { "type": "string", "maxLength": 120 },
+        "slug": { "type": "string", "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 300 },
+        "iconKey": { "type": "string", "maxLength": 40 },
+        "subcategories": { "type": "array" },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "name", "slug", "sortOrder", "active"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product item with INR pricing, GST rate, variants, and inventory",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 180 },
+        "brand": { "type": "string", "maxLength": 100 },
+        "categoryId": { "type": "string", "maxLength": 80 },
+        "subcategory": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "mrp": { "type": "number" },
+        "price": { "type": "number" },
+        "gstRate": { "type": "number" },
+        "stock": { "type": "number" },
+        "images": { "type": "array" },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "sizes": { "type": "array" },
+        "colors": { "type": "array" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "tags": { "type": "array" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sku", "name", "brand", "categoryId", "mrp", "price", "stock", "active"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with GST breakdown, payment state, and live 7-step tracking",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "customerPhone": { "type": "string", "maxLength": 20 },
+        "subtotal": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "couponDiscount": { "type": "number" },
+        "shippingCharge": { "type": "number" },
+        "gstAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["upi", "razorpay", "credit_card", "debit_card", "net_banking", "cod", "manual_upi_qr"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "pending_verification", "verified", "rejected", "refunded", "cod_due"] },
+        "orderStatus": { "type": "string", "enum": ["placed", "confirmed", "processing", "packed", "shipped", "out_for_delivery", "delivered", "cancelled", "returned"] },
+        "trackingId": { "type": "string", "maxLength": 80 },
+        "courierName": { "type": "string", "maxLength": 100 },
+        "estimatedDelivery": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "userId", "customerName", "totalAmount", "paymentMethod", "paymentStatus", "orderStatus", "createdAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment verification record; manual UPI QR stays pending_verification until admin verifies",
+      "type": "object",
+      "properties": {
+        "paymentId": { "type": "string", "maxLength": 80 },
+        "orderId": { "type": "string", "maxLength": 64 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "method": { "type": "string", "maxLength": 40 },
+        "amount": { "type": "number" },
+        "upiRefNumber": { "type": "string", "maxLength": 100 },
+        "screenshotUrl": { "type": "string", "maxLength": 200000 },
+        "status": { "type": "string", "enum": ["pending", "pending_verification", "verified", "rejected", "refunded"] },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["paymentId", "orderId", "userId", "method", "amount", "status", "createdAt"]
+    },
+    "Address": {
+      "title": "Address",
+      "description": "Indian delivery address saved by customer",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "mobile": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 160 },
+        "houseFlat": { "type": "string", "maxLength": 120 },
+        "street": { "type": "string", "maxLength": 180 },
+        "area": { "type": "string", "maxLength": 140 },
+        "landmark": { "type": "string", "maxLength": 140 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "pinCode": { "type": "string", "pattern": "^[1-9][0-9]{5}$", "maxLength": 6 },
+        "country": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "userId", "fullName", "mobile", "houseFlat", "street", "city", "state", "pinCode"]
+    },
+    "Wishlist": {
+      "title": "Wishlist",
+      "description": "Saved wishlist items for a customer",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "productIds": { "type": "array" }
+      },
+      "required": ["userId", "productIds"]
+    },
+    "Cart": {
+      "title": "Cart",
+      "description": "Persistent shopping cart for a customer",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "items": { "type": "array" }
+      },
+      "required": ["userId", "items"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional coupon codes managed by admin",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 40 },
+        "discountType": { "type": "string", "enum": ["percent", "flat"] },
+        "discountValue": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["code", "discountType", "discountValue", "minOrderAmount", "active"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer rating and review for a product",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "productId": { "type": "string", "maxLength": 80 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "userId", "authorName", "rating", "comment", "createdAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Homepage hero and promotional banners",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 240 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "title", "active"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Configurable GST rates, shipping threshold, branding, and manual UPI QR settings",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 60 },
+        "slogan": { "type": "string", "maxLength": 120 },
+        "sellerState": { "type": "string", "maxLength": 60 },
+        "sellerGstin": { "type": "string", "maxLength": 20 },
+        "defaultGstRate": { "type": "number" },
+        "gstInclusive": { "type": "boolean" },
+        "shippingCharge": { "type": "number" },
+        "freeShippingThreshold": { "type": "number" },
+        "manualUpiEnabled": { "type": "boolean" },
+        "upiId": { "type": "string", "maxLength": 120 },
+        "upiQrImageUrl": { "type": "string", "maxLength": 300000 },
+        "upiInstructions": { "type": "string", "maxLength": 600 }
+      },
+      "required": ["brandName", "sellerState", "defaultGstRate", "shippingCharge", "freeShippingThreshold", "manualUpiEnabled"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Order, payment, shipping, delivery, cancellation, and refund alerts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "message": { "type": "string", "maxLength": 500 },
+        "type": { "type": "string", "enum": ["order", "payment", "shipping", "delivery", "cancellation", "refund"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "message", "type", "read", "createdAt"]
+    },
+    "ReturnRequest": {
+      "title": "ReturnRequest",
+      "description": "Customer return and refund requests linked to an order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80 },
+        "orderId": { "type": "string", "maxLength": 64 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["requested", "approved", "picked_up", "refunded", "rejected"] },
+        "refundAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "userId", "reason", "status", "refundAmount", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "Private customer profile" },
+    "/categories/{categoryId}": { "schema": "Category", "description": "Marketplace categories" },
+    "/products/{productId}": { "schema": "Product", "description": "Product catalog" },
+    "/orders/{orderId}": { "schema": "Order", "description": "Customer orders & tracking" },
+    "/payments/{paymentId}": { "schema": "Payment", "description": "Payment verification records" },
+    "/addresses/{addressId}": { "schema": "Address", "description": "Saved customer addresses" },
+    "/wishlists/{wishlistId}": { "schema": "Wishlist", "description": "User wishlists" },
+    "/carts/{cartId}": { "schema": "Cart", "description": "User persistent carts" },
+    "/coupons/{couponId}": { "schema": "Coupon", "description": "Discount coupons" },
+    "/reviews/{reviewId}": { "schema": "Review", "description": "Product reviews" },
+    "/banners/{bannerId}": { "schema": "Banner", "description": "Promotional banners" },
+    "/settings/{settingId}": { "schema": "StoreSettings", "description": "Store, GST, shipping, and UPI settings" },
+    "/notifications/{notificationId}": { "schema": "Notification", "description": "User notification center" },
+    "/returns/{returnId}": { "schema": "ReturnRequest", "description": "Return and refund requests" }
+  }
+}

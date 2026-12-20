@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline — NEXORA</title>
+    <style>
+      body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #0B0B0C; color: #F8F7F4; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+      .card { max-width: 420px; border: 1px solid rgba(198,167,105,0.35); padding: 40px 32px; background: #141416; }
+      .logo { letter-spacing: 6px; font-size: 28px; color: #C6A769; font-weight: 700; margin-bottom: 12px; }
+      p { color: #B8B5AD; font-size: 14px; line-height: 1.6; }
+      button { margin-top: 20px; background: #C6A769; color: #0B0B0C; border: 0; padding: 12px 24px; font-weight: 600; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="logo">NEXORA</div>
+      <h1 style="font-size:20px;margin:0 0 8px;">You are currently offline</h1>
+      <p>Your internet connection was interrupted. Previously viewed pages remain available, and sensitive checkout or payment requests are paused until you reconnect.</p>
+      <button onclick="location.reload()">Try Again</button>
+    </div>
+  </body>
+</html>

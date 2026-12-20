@@ -1,0 +1,57 @@
+{
+  "packageId": "com.nexora.shopping",
+  "host": "ais-pre-uek32fs3ng4df62dubv4hu-902098044793.asia-northeast1.run.app",
+  "name": "NEXORA — The Future of Shopping",
+  "launcherName": "NEXORA",
+  "display": "standalone",
+  "themeColor": "#0B0B0C",
+  "themeColorDark": "#0B0B0C",
+  "navigationColor": "#0B0B0C",
+  "navigationColorDark": "#0B0B0C",
+  "navigationDividerColor": "#0B0B0C",
+  "navigationDividerColorDark": "#0B0B0C",
+  "backgroundColor": "#F8F7F4",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://ais-pre-uek32fs3ng4df62dubv4hu-902098044793.asia-northeast1.run.app/pwa-512x512.png",
+  "maskableIconUrl": "https://ais-pre-uek32fs3ng4df62dubv4hu-902098044793.asia-northeast1.run.app/pwa-maskable-512x512.png",
+  "monochromeIconUrl": "https://ais-pre-uek32fs3ng4df62dubv4hu-902098044793.asia-northeast1.run.app/pwa-512x512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "nexora"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Shop Catalog",
+      "shortName": "Shop",
+      "url": "/?view=catalog",
+      "chosenIconUrl": "https://ais-pre-uek32fs3ng4df62dubv4hu-902098044793.asia-northeast1.run.app/pwa-192x192.png"
+    },
+    {
+      "name": "Track Order",
+      "shortName": "Track",
+      "url": "/?view=track",
+      "chosenIconUrl": "https://ais-pre-uek32fs3ng4df62dubv4hu-902098044793.asia-northeast1.run.app/pwa-192x192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://ais-pre-uek32fs3ng4df62dubv4hu-902098044793.asia-northeast1.run.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://ais-pre-uek32fs3ng4df62dubv4hu-902098044793.asia-northeast1.run.app/",
+  "minSdkVersion": 21,
+  "orientation": "portrait",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "appVersion": "1.0.0"
+}

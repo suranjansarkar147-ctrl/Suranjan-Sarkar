@@ -1,0 +1,6 @@
+{
+  "name": "NEXORA — The Future of Shopping",
+  "description": "Premium multi-category Indian e-commerce marketplace featuring INR pricing, GST invoicing, UPI QR payments, live order tracking, PWA offline support, admin analytics, and Google Drive complete app backups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
